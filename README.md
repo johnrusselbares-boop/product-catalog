@@ -1,16 +1,22 @@
-# React + Vite
+## Laboratory Exercise 4: Guide Questions
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+1. **Why use separate `searchText` and `debouncedSearch` states?**  
+   `searchText` updates immediately as I type. `debouncedSearch` updates after a
+   300 ms pause, so the results don't need to update on every keystroke.
 
-Currently, two official plugins are available:
+2. **What would happen without the debounce cleanup function?**  
+   Previous timers could keep running while I continue typing. They might apply
+   outdated search text and cause unnecessary updates.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+3. **What is the purpose of the dependency array?**  
+   It tells React when an effect should run again. An empty array means the
+   effect runs after the initial render only. If it is omitted, the effect runs
+   after every render.
 
-## React Compiler
+4. **Why avoid sorting the original products array directly?**  
+   Sorting changes the array. I copy it first so the imported product data
+   stays unchanged.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+5. **Should the filtered list be stored in its own state?**  
+   I calculate it from the existing product and filter state during rendering.
+   This avoids keeping duplicate data that could get out of sync.
